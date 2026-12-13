@@ -21,7 +21,7 @@ class _PagePrincipaleState extends State<PagePrincipale> {
 
   @override
   Widget build(BuildContext context) {
-    final écransTemporaires = [
+    final ecransTemporaires = [
       const Center(child: Text('Accueil')),
       const Center(child: Text('Services')),
       const Center(child: Text('Mes RDV')),
@@ -31,7 +31,7 @@ class _PagePrincipaleState extends State<PagePrincipale> {
     return Scaffold(
       body: IndexedStack(
         index: _indexCourant,
-        children: écransTemporaires,
+        children: ecransTemporaires,
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indexCourant,
