@@ -5,6 +5,8 @@ import '../modeles/service.dart';
 import '../theme/couleurs.dart';
 import '../utilitaires/formats.dart';
 import 'page_recapitulatif.dart';
+import 'package:provider/provider.dart';
+import '../gestion/gestion_rendez_vous.dart';
 
 class PageReservation extends StatefulWidget {
   final Service service;
@@ -16,6 +18,7 @@ class PageReservation extends StatefulWidget {
 }
 
 class _PageReservationState extends State<PageReservation> {
+  final _formKey = GlobalKey<FormState>();
   late Coiffeuse _coiffeuseChoisie;
   DateTime _dateChoisie = DateTime.now().add(const Duration(days: 1));
   String _heureChoisie = '10:00';

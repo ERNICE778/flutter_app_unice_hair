@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import '../modeles/service.dart';
 import '../theme/couleurs.dart';
+import 'page_accueil.dart';
+import 'page_detail_service.dart';
+import 'page_services.dart';
 
 class PagePrincipale extends StatefulWidget {
   final int indexInitial;
@@ -12,6 +16,7 @@ class PagePrincipale extends StatefulWidget {
 
 class _PagePrincipaleState extends State<PagePrincipale> {
   late int _indexCourant;
+  String _categorieActive = 'Tout';
 
   @override
   void initState() {
@@ -19,19 +24,39 @@ class _PagePrincipaleState extends State<PagePrincipale> {
     _indexCourant = widget.indexInitial;
   }
 
+  void _allerVersServicesAvecCategorie(String categorie) {
+    setState(() {
+      _categorieActive = categorie;
+      _indexCourant = 1;
+    });
+  }
+
+  void _ouvrirDetailService(Service service) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PageDetailService(service: service)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ecransTemporaires = [
-      const Center(child: Text('Accueil')),
-      const Center(child: Text('Services')),
-      const Center(child: Text('Mes RDV')),
-      const Center(child: Text('Profil')),
+    final ecrans = [
+      PageAccueil(
+        onChoisirCategorie: _allerVersServicesAvecCategorie,
+        onOuvrirService: _ouvrirDetailService,
+      ),
+      PageServices(
+        categorieInitiale: _categorieActive,
+        onOuvrirService: _ouvrirDetailService,
+      ),
+      const Center(child: Text('Mes RDV (Bloc 4)')),
+      const Center(child: Text('Profil (Bloc 4)')),
     ];
 
     return Scaffold(
       body: IndexedStack(
         index: _indexCourant,
-        children: ecransTemporaires,
+        children: ecrans,
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indexCourant,
