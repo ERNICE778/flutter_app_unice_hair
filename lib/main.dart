@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'theme/theme_app.dart';
+import 'package:provider/provider.dart';
+import 'gestion/gestion_rendez_vous.dart';
+import 'gestion/gestion_utilisateurs.dart';
 
 void main() {
   runApp(const UniceHairApp());
@@ -8,14 +11,20 @@ void main() {
 class UniceHairApp extends StatelessWidget {
   const UniceHairApp({super.key});
 
-  @override
+ @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UNICE HAIR',
-      debugShowCheckedModeBanner: false,
-      theme: construireThemeApp(),
-      home: const Scaffold(
-        body: Center(child: Text('UNICE HAIR')),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => GestionRendezVous()),
+        ChangeNotifierProvider(create: (_) => GestionUtilisateurs()),
+      ],
+      child: MaterialApp(
+        title: 'UNICE HAIR',
+        debugShowCheckedModeBanner: false,
+        theme: construireThemeApp(),
+        home: const Scaffold(
+          body: Center(child: Text('UNICE HAIR - Modèles & Gestion prêts')),
+        ),
       ),
     );
   }
