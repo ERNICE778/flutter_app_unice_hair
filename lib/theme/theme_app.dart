@@ -1,58 +1,51 @@
 import 'package:flutter/material.dart';
-import 'couleurs.dart';
 
 
-ThemeData construireThemeApp() {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: CouleursApp.orChaud,
-    brightness: Brightness.light,
-  ).copyWith(
-    primary: CouleursApp.orChaud,
-    onPrimary: CouleursApp.blanc,
-    surface: CouleursApp.blanc,
-    onSurface: CouleursApp.noirDoux,
-  );
+class AppColors {
+  static const Color background = Color(0xFFFFFFFF);
+  static const Color primaryGold = Color(0xFFC8A97E);
+  static const Color darkBrown = Color(0xFF3B2B20);
+  static const Color lightGrey = Color(0xFFE5E5E5);
+  static const Color textDark = Color(0xFF1E1E1E);
+}
 
-  return ThemeData(
-    useMaterial3: true,
-    colorScheme: scheme,
-    scaffoldBackgroundColor: CouleursApp.fondCreme,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: CouleursApp.blanc,
-      foregroundColor: CouleursApp.noirDoux,
-      elevation: 0,
-      centerTitle: true,
-    ),
-  cardTheme: CardThemeData(
-      color: CouleursApp.blanc,
-      elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: CouleursApp.bordureLegere),
+class AppTheme {
+  static ThemeData get lightTheme {
+    return ThemeData(
+      scaffoldBackgroundColor: AppColors.background,
+      primaryColor: AppColors.primaryGold,
+      colorScheme: const ColorScheme.light(
+        primary: AppColors.primaryGold,
+        secondary: AppColors.darkBrown,
+        surface: AppColors.background,
       ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: CouleursApp.orChaud,
-        foregroundColor: CouleursApp.blanc,
-        minimumSize: const Size.fromHeight(48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primaryGold,
+          foregroundColor: AppColors.textDark,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          textStyle: const TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.5,
+          ),
         ),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
       ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: CouleursApp.blanc,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: CouleursApp.bordureLegere),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.darkBrown, width: 1.2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.primaryGold, width: 2),
+        ),
       ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: CouleursApp.orChaud, width: 2),
-      ),
-    ),
-  );
-}  
+    );
+  }
+}
