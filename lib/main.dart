@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
+import 'theme/theme_app.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const UniceHairApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class UniceHairApp extends StatelessWidget {
+  const UniceHairApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Initialisation du projet!'))),
+    return MaterialApp(
+      title: 'UNICE HAIR',
+      debugShowCheckedModeBanner: false,
+      theme: construireThemeApp(),
+      home: const Scaffold(
+        body: Center(child: Text('UNICE HAIR')),
+      ),
     );
   }
 }
