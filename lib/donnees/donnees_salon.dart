@@ -1,6 +1,19 @@
 import '../modeles/service.dart';
 import '../modeles/coiffeuse.dart';
 
+
+class CategorieSalon {
+  final String titre;
+  final String imageAsset;
+  const CategorieSalon({required this.titre, required this.imageAsset});
+}
+
+const List<CategorieSalon> categoriesSalon = [
+  CategorieSalon(titre: 'Tresses', imageAsset: 'assets/images/cat_tresses.png'),
+  CategorieSalon(titre: 'Perruques', imageAsset: 'assets/images/cat_perruques.png'),
+  CategorieSalon(titre: 'Soins', imageAsset: 'assets/images/cat_soins.png'),
+];
+
 const List<Service> servicesInitiaux = [
   Service(
     id: 's1',
