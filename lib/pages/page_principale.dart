@@ -4,6 +4,9 @@ import '../theme/couleurs.dart';
 import 'page_accueil.dart';
 import 'page_detail_service.dart';
 import 'page_services.dart';
+import 'page_profil.dart';
+import 'page_mes_rendez_vous.dart';
+
 
 class PagePrincipale extends StatefulWidget {
   final int indexInitial;
@@ -49,8 +52,8 @@ class _PagePrincipaleState extends State<PagePrincipale> {
         categorieInitiale: _categorieActive,
         onOuvrirService: _ouvrirDetailService,
       ),
-      const Center(child: Text('Mes RDV (Bloc 4)')),
-      const Center(child: Text('Profil (Bloc 4)')),
+      const PageMesRendezVous(),
+      const PageProfil(),
     ];
 
     return Scaffold(
