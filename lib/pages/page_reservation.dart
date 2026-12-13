@@ -129,8 +129,49 @@ class _PageReservationState extends State<PageReservation> {
               ),
             );
           }),
-        ],
-      ),
+        const SizedBox(height: 16),
+            const Text(
+              'Date et créneau horaire',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _choisirDate,
+              icon: const Icon(Icons.calendar_month),
+              label: Text('Date : ${FormatsUtil.formaterDate(_dateChoisie)}'),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              children: _creneaux.map((h) {
+                return ChoiceChip(
+                  label: Text(h),
+                  selected: _heureChoisie == h,
+                  onSelected: (_) => setState(() => _heureChoisie = h),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _notesController,
+              decoration: const InputDecoration(
+                labelText: 'Précisions (longueur souhaitée, perruque apportée...)',
+              ),
+              validator: (v) {
+                if (v != null && v.length > 160) {
+                  return 'Maximum 160 caractères.';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _confirmerReservation,
+              child: const Text('Valider la réservation'),
+            ),
+          ],
+        ),  
     );
+    
   }
 }
