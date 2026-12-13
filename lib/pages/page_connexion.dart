@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../providers/app_provider.dart';
 import '../gestion/gestion_utilisateurs.dart';
 import 'page_inscription.dart';
 import 'page_principale.dart';
@@ -15,75 +16,100 @@ class _PageConnexionState extends State<PageConnexion> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _mdpController = TextEditingController();
-  String? _messageErreur;
+
 
   @override
-  void dispose() {
-    _emailController.dispose();
-    _mdpController.dispose();
-    super.dispose();
-  }
-
-  void _soumettre() {
-    if (!_formKey.currentState!.validate()) return;
-    final ok = context.read<GestionUtilisateurs>().connecter(
-          _emailController.text,
-          _mdpController.text,
-        );
-    if (!ok) {
-      setState(() => _messageErreur = 'Identifiants invalides.');
-      return;
-    }
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const PagePrincipale()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Connexion — UNICE HAIR')),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Image.asset('assets/images/logo.png', height: 80),
-            const SizedBox(height: 20),
-            TextFormField(
-              controller: _emailController,
-              decoration: const InputDecoration(labelText: 'Courriel'),
-              validator: (v) =>
-                  (v == null || !v.contains('@')) ? 'Entrez un courriel valide.' : null,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'UNICE\nHAIR',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryGold,
+                      letterSpacing: 3,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Sublimez vous chez Unice Hair',
+                    style: TextStyle(fontStyle: FontStyle.italic, fontSize: 13),
+                  ),
+                  const SizedBox(height: 36),
+                  const Text(
+                    'CONNEXION',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 24),
+                  TextFormField(
+                    controller: _emailController,
+                    decoration: const InputDecoration(labelText: 'Email'),
+                    validator: (v) =>
+                        (v == null || v.isEmpty) ? 'Entrez votre email' : null,
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _mdpController,
+                    obscureText: true,
+                    decoration: const InputDecoration(labelText: 'Mot de passe'),
+                    validator: (v) => (v == null || v.length < 4)
+                        ? 'Mot de passe trop court'
+                        : null,
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          context
+                              .read<AppProvider>()
+                              .connecter(_emailController.text.trim());
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const MainNavigation(),
+                            ),
+                          );
+                        }
+                      },
+                      child: const Text('SE CONNECTER'),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const PageInscription(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      "Pas encore de compte ? S'inscrire",
+                      style: TextStyle(
+                        color: AppColors.darkBrown,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _mdpController,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Mot de passe'),
-              validator: (v) =>
-                  (v == null || v.length < 4) ? 'Minimum 4 caractères.' : null,
-            ),
-            if (_messageErreur != null) ...[
-              const SizedBox(height: 10),
-              Text(_messageErreur!, style: const TextStyle(color: Colors.red)),
-            ],
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _soumettre,
-              child: const Text('Se connecter'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const PageInscription()),
-                );
-              },
-              child: const Text('Créer un compte'),
-            ),
-          ],
+          ),
         ),
       ),
     );
