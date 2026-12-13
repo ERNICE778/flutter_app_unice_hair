@@ -25,4 +25,31 @@ class GestionRendezVous extends ChangeNotifier {
     notifyListeners();
     return nouveau;
   }
+
+void modifierRendezVous({
+    required String id,
+    required String coiffeuseNom,
+    required DateTime nouvelleDateHeure,
+  }) {
+    final index = _rendezVous.indexWhere((r) => r.id == id);
+    if (index == -1) return;
+    _rendezVous[index] = _rendezVous[index].copyWith(
+      coiffeuseNom: coiffeuseNom,
+      dateHeure: nouvelleDateHeure,
+      statut: 'Modifié',
+    );
+    notifyListeners();
+  }
+
+  void annulerRendezVous(String id) {
+    final index = _rendezVous.indexWhere((r) => r.id == id);
+    if (index == -1) return;
+    _rendezVous[index] = _rendezVous[index].copyWith(statut: 'Annulé');
+    notifyListeners();
+  }
+
+  void supprimerRendezVous(String id) {
+    _rendezVous.removeWhere((r) => r.id == id);
+    notifyListeners();
+  }
 }
