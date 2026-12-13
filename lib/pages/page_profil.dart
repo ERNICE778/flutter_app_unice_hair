@@ -2,128 +2,148 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../gestion/gestion_utilisateurs.dart';
 import '../theme/couleurs.dart';
+import '../theme/app_theme.dart';
 import 'page_connexion.dart';
+import '../providers/app_provider.dart';
+import '../widgets/custom_bottom_nav.dart';
 
 class PageProfil extends StatefulWidget {
   const PageProfil({super.key});
 
-  @override
-  State<PageProfil> createState() => _PageProfilState();
-}
-
-class _PageProfilState extends State<PageProfil> {
-  final _formKey = GlobalKey<FormState>();
-  late TextEditingController _nomController;
-  late TextEditingController _emailController;
-  late TextEditingController _telController;
-
-  @override
-  void initState() {
-    super.initState();
-    final user = context.read<GestionUtilisateurs>().utilisateurConnecte;
-    _nomController = TextEditingController(text: user?.nomComplet ?? '');
-    _emailController = TextEditingController(text: user?.email ?? '');
-    _telController = TextEditingController(text: user?.telephone ?? '');
-  }
-
-  @override
-  void dispose() {
-    _nomController.dispose();
-    _emailController.dispose();
-    _telController.dispose();
-    super.dispose();
-  }
-
-  void _enregistrer() {
-    if (!_formKey.currentState!.validate()) return;
-    context.read<GestionUtilisateurs>().mettreAJourProfil(
-          nomComplet: _nomController.text,
-          email: _emailController.text,
-          telephone: _telController.text,
-        );
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Profil mis à jour.')),
+ Widget _buildInfoCard({
+    required IconData icon,
+    required String titre,
+    required String valeur,
+    Widget? trailing,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.darkBrown, width: 1.2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 20, color: AppColors.darkBrown),
+              const SizedBox(width: 8),
+              Text(titre, style: const TextStyle(fontWeight: FontWeight.bold)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(valeur, style: const TextStyle(fontWeight: FontWeight.w600)),
+              if (trailing != null) trailing,
+            ],
+          ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final gestionUsers = context.watch<GestionUtilisateurs>();
-    final user = gestionUsers.utilisateurConnecte;
+    final user = context.watch<AppProvider>().utilisateur;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mon Profil')),
-      body: user == null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              const Text(
+                'MON PROFIL',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 20),
+              _buildInfoCard(
+                icon: Icons.person_outline,
+                titre: 'Nom',
+                valeur: user?.nom ?? 'Miss Ernice Kenna',
+              ),
+              _buildInfoCard(
+                icon: Icons.home_outlined,
+                titre: 'Adresse du client',
+                valeur: user?.adresse ?? 'Warden Avenue Scarborough',
+              ),
+              _buildInfoCard(
+                icon: Icons.phone_outlined,
+                titre: 'Téléphone',
+                valeur: user?.telephone ?? '+1(742)237-1555',
+                trailing: GestureDetector(
+                  onTap: () {
+                    // Ouvrir une boîte de dialogue pour modifier le numéro
+                  },
+                  child: const Text(
+                    '>modifier',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.darkBrown, width: 1.2),
+                ),
+                child: const Column(
                   children: [
-                    const Text('Vous êtes déconnecté.'),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const PageConnexion()),
-                        );
-                      },
-                      child: const Text('Se connecter'),
+                    Text(
+                      'À PROPOS DE NOUS',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Instagram'),
+                        Text('@UniceHair', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Tiktok'),
+                        Text('@UniceHair', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Téléphone'),
+                        Text('+1(457)695-3651', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Adresse'),
+                        Text('145 La Fontaine , ON', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      'Contacter le support 💬',
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
               ),
-            )
-          : Form(
-              key: _formKey,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  const CircleAvatar(
-                    radius: 38,
-                    backgroundColor: CouleursApp.carteSurface,
-                    child: Icon(Icons.person, size: 38, color: CouleursApp.orFonce),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _nomController,
-                    decoration: const InputDecoration(labelText: 'Nom complet'),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Nom requis.' : null,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _emailController,
-                    decoration: const InputDecoration(labelText: 'Courriel'),
-                    validator: (v) => (v == null || !v.contains('@'))
-                        ? 'Courriel invalide.'
-                        : null,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _telController,
-                    decoration: const InputDecoration(labelText: 'Téléphone'),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: _enregistrer,
-                    child: const Text('Enregistrer le profil'),
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton(
-                    onPressed: () {
-                      gestionUsers.deconnecter();
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (_) => const PageConnexion()),
-                      );
-                    },
-                    child: const Text('Se déconnecter'),
-                  ),
-                ],
-              ),
-            ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: const CustomBottomNav(),
     );
   }
 }
