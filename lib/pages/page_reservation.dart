@@ -4,6 +4,7 @@ import '../modeles/coiffeuse.dart';
 import '../modeles/service.dart';
 import '../theme/couleurs.dart';
 import '../utilitaires/formats.dart';
+import 'page_recapitulatif.dart';
 
 class PageReservation extends StatefulWidget {
   final Service service;
@@ -16,6 +17,11 @@ class PageReservation extends StatefulWidget {
 
 class _PageReservationState extends State<PageReservation> {
   late Coiffeuse _coiffeuseChoisie;
+  DateTime _dateChoisie = DateTime.now().add(const Duration(days: 1));
+  String _heureChoisie = '10:00';
+  final _notesController = TextEditingController();
+
+  final List<String> _creneaux = const ['09:30', '10:00', '13:00', '15:30'];
 
   @override
   void initState() {
@@ -23,6 +29,49 @@ class _PageReservationState extends State<PageReservation> {
     _coiffeuseChoisie = coiffeusesInitiales.first;
   }
 
+  @override
+  void dispose() {
+    _notesController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _choisirDate() async {
+    final selection = await showDatePicker(
+      context: context,
+      initialDate: _dateChoisie,
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 90)),
+    );
+    if (selection != null) {
+      setState(() => _dateChoisie = selection);
+    }
+  }
+
+  DateTime _combinerDateHeure() {
+    final parties = _heureChoisie.split(':');
+    final heure = int.parse(parties[0]);
+    final minute = int.parse(parties[1]);
+    return DateTime(
+      _dateChoisie.year,
+      _dateChoisie.month,
+      _dateChoisie.day,
+      heure,
+      minute,
+    );
+  }
+
+  void _confirmerReservation() {
+    if (!_formKey.currentState!.validate()) return;
+    final rdv = context.read<GestionRendezVous>().ajouterRendezVous(
+          service: widget.service,
+          coiffeuseNom: _coiffeuseChoisie.nom,
+          dateHeure: _combinerDateHeure(),
+        );
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => PageRecapitulatif(rendezVous: rdv)),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

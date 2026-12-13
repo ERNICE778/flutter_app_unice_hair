@@ -23,7 +23,7 @@ class UniceHairApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: construireThemeApp(),
         home: const Scaffold(
-          body: Center(child: Text('UNICE HAIR - Modèles & Gestion prêts')),
+          body: Center(child: Text('UNICE HAIR')),
         ),
       ),
     );
