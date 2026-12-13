@@ -19,6 +19,7 @@ class PageServices extends StatefulWidget {
 
 class _PageServicesState extends State<PageServices> {
   late String _categorieSelectionnee;
+  String _recherche = '';
   final List<String> _categories = const ['Tout', 'Tresses', 'Perruques', 'Soins'];
 
   @override
@@ -37,16 +38,28 @@ class _PageServicesState extends State<PageServices> {
 
   @override
   Widget build(BuildContext context) {
-    final servicesFiltres = _categorieSelectionnee == 'Tout'
-        ? servicesInitiaux
-        : servicesInitiaux
-            .where((s) => s.categorie == _categorieSelectionnee)
-            .toList();
+    final servicesFiltres = servicesInitiaux.where((s) {
+      final okCat = _categorieSelectionnee == 'Tout' || s.categorie == _categorieSelectionnee;
+      final okQuery = _recherche.trim().isEmpty ||
+          s.nom.toLowerCase().contains(_recherche.trim().toLowerCase()) ||
+          s.description.toLowerCase().contains(_recherche.trim().toLowerCase());
+      return okCat && okQuery;
+    }).toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Nos Services')),
       body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: TextField(
+              onChanged: (val) => setState(() => _recherche = val),
+              decoration: const InputDecoration(
+                hintText: 'Rechercher une coiffure, un soin...',
+                prefixIcon: Icon(Icons.search),
+              ),
+            ),
+          ),
           SizedBox(
             height: 50,
             child: ListView.separated(
@@ -56,33 +69,34 @@ class _PageServicesState extends State<PageServices> {
               separatorBuilder: (_, __) => const SizedBox(width: 8),
               itemBuilder: (_, i) {
                 final cat = _categories[i];
-                final actif = cat == _categorieSelectionnee;
                 return ChoiceChip(
                   label: Text(cat),
-                  selected: actif,
+                  selected: cat == _categorieSelectionnee,
                   onSelected: (_) => setState(() => _categorieSelectionnee = cat),
                 );
               },
             ),
           ),
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: servicesFiltres.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.75,
-              ),
-              itemBuilder: (_, i) {
-                final srv = servicesFiltres[i];
-                return CarteService(
-                  service: srv,
-                  onTap: () => widget.onOuvrirService(srv),
-                );
-              },
-            ),
+            child: servicesFiltres.isEmpty
+                ? const Center(child: Text('Aucune prestation ne correspond à votre recherche.'))
+                : GridView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: servicesFiltres.length,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 0.75,
+                    ),
+                    itemBuilder: (_, i) {
+                      final srv = servicesFiltres[i];
+                      return CarteService(
+                        service: srv,
+                        onTap: () => widget.onOuvrirService(srv),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
