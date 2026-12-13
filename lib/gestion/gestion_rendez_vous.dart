@@ -1,9 +1,18 @@
 import 'package:flutter/foundation.dart';
 import '../modeles/rendez_vous.dart';
 import '../modeles/service.dart';
+import '../donnees/donnees_salon.dart';
 
 class GestionRendezVous extends ChangeNotifier {
-  final List<RendezVous> _rendezVous = [];
+  final List<RendezVous> _rendezVous = [RendezVous(
+      id: 'rdv_init_1',
+      serviceId: servicesInitiaux.first.id,
+      serviceNom: servicesInitiaux.first.nom,
+      coiffeuseNom: coiffeusesInitiales.first.nom,
+      dateHeure: DateTime.now().add(const Duration(days: 2, hours: 2)),
+      prixTotal: servicesInitiaux.first.prix,
+      statut: 'Confirmé',
+    ),];
 
   List<RendezVous> get rendezVous => List.unmodifiable(_rendezVous);
 

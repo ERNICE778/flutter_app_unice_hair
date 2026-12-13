@@ -71,7 +71,7 @@ class PageAccueil extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: categoriesSalon.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              separatorBuilder: (_, i) => const SizedBox(width: 12),
               itemBuilder: (_, i) {
                 final cat = categoriesSalon[i];
                 return InkWell(
